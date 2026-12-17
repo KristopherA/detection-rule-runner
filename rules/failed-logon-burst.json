@@ -1,0 +1,8 @@
+{
+  "title": "Failed network logon",
+  "detection": {
+    "selection": {"EventID": 4625, "LogonType": [3, 10]},
+    "filter": {"user.name": ["svc-*", "backup"]},
+    "condition": "selection and not filter"
+  }
+}

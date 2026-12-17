@@ -1,0 +1,77 @@
+DETECTION RULE RUNNER - RUNBOOK
+===============================
+Script: detection_rule_runner.py, version 0.1.0
+
+1. PURPOSE
+----------
+This runbook tells you how to test one detection rule against synthetic log
+events. The script reads the files only. It does not connect to a SIEM and
+does not change the rule or the event files. A PASS shows that the rule
+behaves as the fixtures expect. It does not show that the rule finds all
+attacks.
+
+2. BEFORE YOU START
+-------------------
+2.1 Make sure that Python 3.9 or later is installed. Run: python3 --version
+2.2 Open a terminal in the folder that contains detection_rule_runner.py.
+
+3. WRITE A RULE
+---------------
+3.1 Make a rule file in the rules folder. Use the .json extension for a JSON
+    rule, or the .yml extension for a YAML rule.
+3.2 Give the rule a title.
+3.3 In the detection section, write one or more named selections. Each
+    selection is a map of field to value.
+3.4 To match a nested field, use a dot. Example: user.name.
+3.5 To change the match type, add a modifier to the field name: |contains,
+    |startswith or |endswith. If you do not add a modifier, the values must
+    be equal. The match ignores the letter case.
+3.6 Write the condition. Examples: selection, selection and not filter,
+    selection1 or selection2, 1 of selection*, all of selection*.
+3.7 Use rules/failed-logon-burst.yml and rules/failed-logon-burst.json as
+    examples.
+
+4. ADD FIXTURES
+---------------
+4.1 Make the folder fixtures/<rule-name>. The rule name is the rule file
+    name without the extension.
+4.2 Make the folders positive and negative in that folder.
+4.3 In the positive folder, put event files that must cause an alert.
+4.4 In the negative folder, put event files that must not cause an alert.
+4.5 Write one JSON object in each event file. Use the extension .json.
+4.6 Use only synthetic data. Use example names, such as alice, and
+    documentation addresses, such as 192.0.2.10.
+
+5. RUN THE SCRIPT
+-----------------
+5.1 Run:
+    python3 detection_rule_runner.py --rule rules/<rule-name>.yml
+5.2 To use a different fixture folder, add: --events DIR
+5.3 To write the matrix to a file, add: --output FILE
+5.4 Read the exit code:
+    0 = all events pass.
+    1 = one or more events fail.
+    2 = an input, rule or fixture error occurred. Read the error message,
+        correct the problem, and run the script again.
+
+6. READ THE MATRIX
+------------------
+6.1 Check the header. Make sure that the rule file, the rule SHA-256 and the
+    rule title are correct.
+6.2 Read each line of the matrix. The line shows the event file, the expected
+    result (ALERT or QUIET), the actual result, and PASS or FAIL.
+6.3 Read the summary. It shows the count of PASS and FAIL for the positive
+    events and for the negative events.
+6.4 Read the failed section. For each FAIL, it shows the selections that
+    matched. Use this data to find the fault in the rule.
+6.5 If a positive event fails, the rule is too narrow. If a negative event
+    fails, the rule is too wide or a filter is missing.
+
+7. LIMITS
+---------
+7.1 The script tests rules on files only.
+7.2 The script supports a small rule subset. It is not a full Sigma parser.
+7.3 The script stops with exit code 2 if the rule uses a construct that the
+    script does not support.
+7.4 The events are synthetic. Test the rule again with your own event data
+    before you use the rule in production.

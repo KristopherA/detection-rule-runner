@@ -1,0 +1,25 @@
+DETECTION RULE RUNNER - TEST MATRIX
+===================================
+rule file:      failed-logon-burst.yml
+rule SHA-256:   da43c131fca1cc97c577cb0e0c8c4444c3812503a1a6ab80d2476a1cf578a7d2
+rule title:     Failed network logon
+rule format:    yaml
+run time (UTC): 2026-12-17T04:20:26Z
+script version: 0.1.0
+
+file                              expected  actual  result
+----                              --------  ------  ------
+positive/01-network-logon.json    ALERT     ALERT   PASS
+positive/02-rdp-logon-case.json   ALERT     ALERT   PASS
+negative/01-success.json          QUIET     QUIET   PASS
+negative/02-interactive.json      QUIET     QUIET   PASS
+negative/03-service-account.json  QUIET     QUIET   PASS
+negative/04-backup-account.json   QUIET     QUIET   PASS
+
+summary:
+  positive events: 2 PASS, 0 FAIL
+  negative events: 4 PASS, 0 FAIL
+  total           6 PASS, 0 FAIL
+
+failed:
+  none

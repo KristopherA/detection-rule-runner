@@ -1,0 +1,20 @@
+---
+# Example rule: a failed logon from a network source, ignoring one service account.
+title: Failed network logon
+id: 00000000-0000-4000-8000-000000000001
+status: test
+description: Example rule for synthetic fixtures only.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+    LogonType:
+      - 3
+      - 10
+  filter:
+    user.name:
+      - 'svc-*'
+      - backup
+  condition: selection and not filter
