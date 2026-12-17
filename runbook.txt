@@ -12,7 +12,8 @@ attacks.
 
 2. BEFORE YOU START
 -------------------
-2.1 Make sure that Python 3.9 or later is installed. Run: python3 --version
+2.1 Make sure that Python 3.9 or later is installed.
+    Run: python3 --version
 2.2 Open a terminal in the folder that contains detection_rule_runner.py.
 
 3. WRITE A RULE
@@ -50,7 +51,7 @@ attacks.
 5.3 To write the matrix to a file, add: --output FILE
 5.4 Read the exit code:
     0 = all events pass.
-    1 = one or more events fail.
+    1 = at least one event fails.
     2 = an input, rule or fixture error occurred. Read the error message,
         correct the problem, and run the script again.
 
